@@ -1,0 +1,4 @@
+dataset: Clothing_Shoes_and_Jewelry_5.csv
+
+download dataset: https://drive.google.com/file/d/15aWg7fwcsmy1_NtJfAXAbwFbObVxcSC3/view
+from website: https://jmcauley.ucsd.edu/data/amazon/

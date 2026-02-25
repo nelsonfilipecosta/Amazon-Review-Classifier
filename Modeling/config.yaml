@@ -1,0 +1,30 @@
+wandb_bool: true
+
+path: 
+  data_train: ../Data/MV_3_Thres_0.9/train_mv_3_thres_0.9.csv # ../Data/MV_2_Thres_0.6/train_mv_2_thres_0.6.csv
+  data_validation: ../Data/MV_3_Thres_0.9/validation_mv_3_thres_0.9.csv # ../Data/MV_2_Thres_0.6/validation_mv_2_thres_0.6.csv
+  data_test: ../Data/MV_3_Thres_0.9/test_mv_3_thres_0.9.csv # ../Data/MV_2_Thres_0.6/test_mv_2_thres_0.6.csv
+
+architecture: sum_rev # {sum_rev, sum_rev_rat, sum_rev_rat_revID}
+
+model:
+  name: distilbert/distilbert-base-uncased
+  number_of_reviewers: 24696
+  reviewer_dim: 16
+  dropout_rate: 0
+  freeze_transformer: false
+  lora_transformer: true
+
+lora:
+  r: 64
+  lora_alpha: 64 # same as r (or 2r)
+  target_modules: ["q_lin","k_lin","v_lin","out_lin"]
+  lora_dropout: 0.05
+
+train:
+  epochs: 1
+  batch_size: 16
+  lr: 1e-5
+
+debug:
+  tiny_subset: 320
